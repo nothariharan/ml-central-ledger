@@ -57,7 +57,10 @@ const validateDifferentFsp = (payload) => {
 }
 
 const validateExpiration = (payload) => {
-  if (Date.parse(payload.expiration) < Date.parse(new Date().toDateString())) {
+  const currentDate = new Date()
+  const currentDay = currentDate.toISOString().slice(0, 10)
+  const expirationDate = Date.parse(payload.expiration)
+  if (expirationDate < Date.parse(currentDay)) {
     reasons.push(
       ErrorHandler.Factory.createFSPIOPError(
         ErrorHandler.Enums.FSPIOPErrorCodes.VALIDATION_ERROR,
